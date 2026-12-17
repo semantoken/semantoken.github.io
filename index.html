@@ -57,6 +57,8 @@
   .authors sup { font-size: 11px; }
   .affils { color: var(--mute); font-size: 16px; margin: 0 0 20px; }
   .affils span { margin: 0 10px; white-space: nowrap; }
+  .affils img { display: inline-block; height: 18px; width: auto; vertical-align: -4px; margin: 0 5px 0 2px; }
+  .affils img.kit { height: 16px; vertical-align: -2px; }
   .buttons { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .btn { display: inline-flex; align-items: center; gap: 8px; background: #363636; color: #fff;
          border-radius: 999px; padding: 8px 18px; font-size: 15px; font-weight: 500; }
@@ -294,8 +296,8 @@
     <span><a href="https://markboss.me/">Mark Boss</a><sup>1</sup></span>
   </div>
   <div class="affils">
-    <span><sup>1</sup><a href="https://stability.ai">Stability AI</a></span>
-    <span><sup>2</sup><a href="https://www.kit.edu">Karlsruhe Institute of Technology</a></span>
+    <span><sup>1</sup><a href="https://stability.ai"><img src="static/img/logos/stability.svg" alt="">Stability AI</a></span>
+    <span><sup>2</sup><a href="https://www.kit.edu"><img class="kit" src="static/img/logos/kit.svg" alt="">Karlsruhe Institute of Technology</a></span>
     <span><sup>*</sup>Work done at Stability AI</span>
   </div>
   <div class="buttons">
