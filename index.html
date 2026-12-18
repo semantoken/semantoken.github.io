@@ -215,6 +215,7 @@
   .abl-arch .part * { transition: stroke .35s, fill .35s; }
   .abl-arch .part rect { fill: var(--f); stroke: var(--c); stroke-width: 1.8; }
   .abl-arch .part line { stroke: var(--c); stroke-width: 2; } .abl-arch .part polygon { fill: var(--c); }
+  .abl-arch .part path { fill: none; stroke: var(--c); stroke-width: 1.6; stroke-dasharray: 4 3; }
   .abl-arch .part text { fill: var(--t); } .abl-arch .part text.s { fill: var(--t); opacity: .8; }
   .abl-plot { position: relative; }
   .abl-plot .tabs-mini { display: flex; gap: 6px; justify-content: flex-end; margin: 0 0 2px; }
@@ -427,7 +428,7 @@
       <div class="ixrow" id="abl-arms" role="group" aria-label="Tokenizer variant"></div>
       <div class="abl-grid">
         <div>
-          <svg class="abl-arch" viewBox="0 0 520 232" role="img" aria-label="Tokenizer diagram: the components that are active in the selected variant are drawn in purple.">
+          <svg class="abl-arch" viewBox="0 0 520 232" role="img" aria-label="Tokenizer diagram: the components that are active in the selected variant are drawn in purple. The Dense and Class heads read the kept tokens and are trained to predict DINOv2 patch features and the DINOv2 class token.">
             <path class="gl" d="M28 150V32H94"/><polygon class="gh" points="100,32 91,27.5 91,36.5"/>
             <path class="gl" stroke-dasharray="5 4" d="M210 24H450V142"/><polygon class="gh" points="450,150 445.5,141 454.5,141"/>
             <text class="s" x="330" y="17">decoder REPA target (both tokenizers)</text>
@@ -442,8 +443,8 @@
             <text class="b" x="286" y="212">tokens</text>
             <g class="part" data-p="1"><line x1="128" y1="54" x2="128" y2="142"/><polygon points="128,150 123.5,141 132.5,141"/><text x="121" y="98" style="text-anchor:end">patch</text><text x="121" y="113" style="text-anchor:end">features</text></g>
             <g class="part" data-p="2"><line x1="182" y1="54" x2="182" y2="142"/><polygon points="182,150 177.5,141 186.5,141"/><text x="189" y="98" style="text-anchor:start">class</text><text x="189" y="113" style="text-anchor:start">token</text></g>
-            <g class="part" data-p="3"><line x1="270" y1="158" x2="270" y2="124"/><polygon points="270,116 265.5,125 274.5,125"/><rect x="226" y="70" width="98" height="46" rx="9"/><text class="b" x="275" y="90">Dense head</text><text class="s" x="275" y="105">predicts patches</text></g>
-            <g class="part" data-p="4"><line x1="302" y1="158" x2="362" y2="122"/><polygon points="369,117.5 358.9,118.3 363.5,126"/><rect x="332" y="70" width="108" height="46" rx="9"/><text class="b" x="386" y="90">Class head</text><text class="s" x="386" y="105">predicts class token</text></g>
+            <g class="part" data-p="3"><path d="M210 41H290V63"/><polygon points="290,70 285.5,61 294.5,61"/><text class="s" x="250" y="54">DINO targets</text><line x1="270" y1="158" x2="270" y2="124"/><polygon points="270,116 265.5,125 274.5,125"/><rect x="226" y="70" width="98" height="46" rx="9"/><text class="b" x="275" y="90">Dense head</text><text class="s" x="275" y="105">predicts patches</text></g>
+            <g class="part" data-p="4"><path d="M290 41H400V63"/><polygon points="400,70 395.5,61 404.5,61"/><line x1="302" y1="158" x2="362" y2="122"/><polygon points="369,117.5 358.9,118.3 363.5,126"/><rect x="332" y="70" width="108" height="46" rx="9"/><text class="b" x="386" y="90">Class head</text><text class="s" x="386" y="105">predicts class token</text></g>
           </svg>
           <p class="abl-say" id="abl-say"></p>
         </div>
