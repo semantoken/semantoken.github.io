@@ -191,6 +191,45 @@
   .arch-points { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 22px 0 6px; }
   .arch-points div { border-left: 3px solid var(--ours); padding: 2px 0 2px 12px; font-size: 15px; }
   .arch-points div b { display: block; margin-bottom: 2px; color: var(--ours); }
+  /* Ablation explorer (method section) */
+  .abl { margin: 26px 0 4px; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px 12px; }
+  .abl-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 8px; }
+  .abl-h h3 { margin: 0; font-size: 17px; }
+  .abl-h .sub { margin: 0; white-space: normal; }
+  .abl .ixrow { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+  .abl .ixrow button { padding: 2px 11px; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .abl .ixrow button i { width: 8px; height: 8px; border-radius: 50%; background: var(--k); flex: none; }
+  .abl .ixrow button[aria-pressed="true"] i { box-shadow: 0 0 0 1.5px #fff; }
+  .abl-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 6px 22px; align-items: center; }
+  .abl svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+  .abl-say { font-size: 14px; color: var(--mute); margin: 2px 0 0; min-height: 2.9em; }
+  .abl-say b { color: var(--ink); }
+  .abl-arch .bx { fill: #fff5e7; stroke: #f1a17f; stroke-width: 1.6; }
+  .abl-arch .gx { fill: #f3f4f5; stroke: #9aa0a8; stroke-width: 1.6; }
+  .abl-arch .ln { fill: none; stroke: #f1a17f; stroke-width: 1.8; } .abl-arch .ah { fill: #f1a17f; }
+  .abl-arch .gl { fill: none; stroke: #9aa0a8; stroke-width: 1.6; } .abl-arch .gh { fill: #9aa0a8; }
+  .abl-arch text { font-size: 12.5px; fill: var(--ink); text-anchor: middle; }
+  .abl-arch text.s { font-size: 10px; fill: var(--mute); } .abl-arch text.b { font-weight: 700; }
+  .abl-arch .part { --c: #dcdcd8; --t: #b4b7bb; --f: #fff; }
+  .abl-arch .part.on { --c: var(--ours); --t: var(--ink); --f: #f2ebfb; }
+  .abl-arch .part * { transition: stroke .35s, fill .35s; }
+  .abl-arch .part rect { fill: var(--f); stroke: var(--c); stroke-width: 1.8; }
+  .abl-arch .part line { stroke: var(--c); stroke-width: 2; } .abl-arch .part polygon { fill: var(--c); }
+  .abl-arch .part text { fill: var(--t); } .abl-arch .part text.s { fill: var(--t); opacity: .8; }
+  .abl-plot { position: relative; }
+  .abl-plot .tabs-mini { display: flex; gap: 6px; justify-content: flex-end; margin: 0 0 2px; }
+  .abl-plot .grid { stroke: var(--line); stroke-width: 1; } .abl-plot text { font-size: 11px; fill: var(--mute); }
+  .abl-plot .ser path { fill: none; stroke-linejoin: round; stroke-linecap: round; transition: stroke .25s, stroke-width .25s, opacity .25s; }
+  .abl-plot .ser circle { stroke: #fff; stroke-width: 1.5; transition: fill .25s, opacity .25s; }
+  .abl-plot text.end { font-size: 11.5px; font-weight: 600; }
+  .abl-plot .hit { fill: transparent; cursor: crosshair; } .abl-plot .xh { stroke: #c9c9c6; stroke-width: 1; }
+  .abl-tip { position: absolute; z-index: 3; pointer-events: none; background: #fff; border: 1px solid var(--line); border-radius: 8px;
+             box-shadow: 0 4px 14px rgba(0,0,0,.08); padding: 6px 9px; font-size: 12px; line-height: 1.5; white-space: nowrap; display: none; }
+  .abl-tip b.t { display: block; font-size: 11px; color: var(--mute); font-weight: 600; }
+  .abl-tip span { display: flex; align-items: center; gap: 6px; } .abl-tip span i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .abl-tip span em { font-style: normal; margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+  .abl-tip span.cur { font-weight: 700; }
+  @media (max-width: 820px) { .abl-grid { grid-template-columns: 1fr; } .abl-say { min-height: 0; } }
   details.more { margin: 18px 0 0; border: 0; background: none; }
   details.more summary { cursor: pointer; padding: 10px 0; font-weight: 500; font-size: 15px; list-style: none; }
   details.more summary::-webkit-details-marker { display: none; }
@@ -381,6 +420,42 @@
     <p class="caption" style="margin-top:10px;font-size:11.6px;font-style:italic">Everything else is unchanged: SemanTok keeps VideoFlexTok's FSQ codebook (64k codes), sequence length, nested dropout, native decoder and its losses,
       and both tokenizers are compared under the same AR models and training recipe, so the gains isolate the effect of supervising semantics directly on the tokens.</p>
     <p class="caption" style="font-size:11.6px;font-style:italic;font-weight:700">No loss assigns information to particular tokens; nested dropout naturally concentrates the most relevant information in the earliest ones.</p>
+
+    <div class="abl" id="ablation">
+      <div class="abl-h"><h3>Which part makes the tokens semantic?</h3>
+        <p class="sub">Ablation on Kinetics-600: five tokenizers at the same 66B-token checkpoint, each with its own 201M AR model.</p></div>
+      <div class="ixrow" id="abl-arms" role="group" aria-label="Tokenizer variant"></div>
+      <div class="abl-grid">
+        <div>
+          <svg class="abl-arch" viewBox="0 0 520 232" role="img" aria-label="Tokenizer diagram: the components that are active in the selected variant are drawn in purple.">
+            <path class="gl" d="M28 150V32H94"/><polygon class="gh" points="100,32 91,27.5 91,36.5"/>
+            <path class="gl" stroke-dasharray="5 4" d="M210 24H450V142"/><polygon class="gh" points="450,150 445.5,141 454.5,141"/>
+            <text class="s" x="330" y="17">decoder REPA target (both tokenizers)</text>
+            <rect class="gx" x="100" y="10" width="110" height="44" rx="9"/><text class="b" x="155" y="30">DINOv2</text><text class="s" x="155" y="45">frozen</text>
+            <rect class="gx" x="0" y="150" width="56" height="50" rx="9"/><text x="28" y="179">Video</text>
+            <path class="ln" d="M56 175H93M210 175H229M338 175H361M470 175H490"/>
+            <polygon class="ah" points="100,175 91,170.5 91,179.5"/><polygon class="ah" points="236,175 227,170.5 227,179.5"/><polygon class="ah" points="368,175 359,170.5 359,179.5"/><polygon class="ah" points="497,175 488,170.5 488,179.5"/>
+            <rect class="bx" x="100" y="150" width="110" height="50" rx="9"/><text class="b" x="155" y="173">Encoder</text><text class="s" x="155" y="189">time-causal</text>
+            <rect class="bx" x="370" y="150" width="100" height="50" rx="9"/><text class="b" x="420" y="173">Decoder</text><text class="s" x="420" y="189">time-causal</text>
+            <text class="s" x="510" y="175" transform="rotate(-90 510 175)">video</text>
+            <g fill="#99c793" stroke="#4c8645" stroke-width="1.2"><rect x="240" y="160" width="12" height="30" rx="2.5"/><rect x="256" y="160" width="12" height="30" rx="2.5"/><rect x="272" y="160" width="12" height="30" rx="2.5"/><rect x="288" y="160" width="12" height="30" rx="2.5"/><rect x="304" y="160" width="12" height="30" rx="2.5" fill="#e5f0e3"/><rect x="320" y="160" width="12" height="30" rx="2.5" fill="#e5f0e3"/></g>
+            <text class="b" x="286" y="212">tokens</text>
+            <g class="part" data-p="1"><line x1="128" y1="54" x2="128" y2="142"/><polygon points="128,150 123.5,141 132.5,141"/><text x="121" y="98" style="text-anchor:end">patch</text><text x="121" y="113" style="text-anchor:end">features</text></g>
+            <g class="part" data-p="2"><line x1="182" y1="54" x2="182" y2="142"/><polygon points="182,150 177.5,141 186.5,141"/><text x="189" y="98" style="text-anchor:start">class</text><text x="189" y="113" style="text-anchor:start">token</text></g>
+            <g class="part" data-p="3"><line x1="270" y1="158" x2="270" y2="124"/><polygon points="270,116 265.5,125 274.5,125"/><rect x="226" y="70" width="98" height="46" rx="9"/><text class="b" x="275" y="90">Dense head</text><text class="s" x="275" y="105">predicts patches</text></g>
+            <g class="part" data-p="4"><line x1="302" y1="158" x2="362" y2="122"/><polygon points="369,117.5 358.9,118.3 363.5,126"/><rect x="332" y="70" width="108" height="46" rx="9"/><text class="b" x="386" y="90">Class head</text><text class="s" x="386" y="105">predicts class token</text></g>
+          </svg>
+          <p class="abl-say" id="abl-say"></p>
+        </div>
+        <div class="abl-plot" id="abl-plot">
+          <div class="tabs-mini" id="abl-metric"><button data-m="acc" aria-pressed="true">Class accuracy &uarr;</button><button data-m="fvd" aria-pressed="false">gFVD &darr;</button></div>
+          <svg id="abl-svg" viewBox="0 0 430 250" role="img" aria-label="Generation metric versus tokens per frame for the five tokenizer variants."></svg>
+          <div class="abl-tip" id="abl-tip"></div>
+        </div>
+      </div>
+      <p class="caption" style="text-align:left;margin-left:0;font-size:13px">Pick a variant to see which components it keeps (purple) and how its generations score. Hover the plot for the numbers.
+        Every variant beats <span class="base">VideoFlexTok</span> in class accuracy at every budget, and none reaches full <span class="ours">SemanTok</span>.</p>
+    </div>
 
     <details class="more">
       <summary>Full SemanTok tokenizer</summary>
@@ -651,6 +726,91 @@
 </footer>
 
 <script src="static/pca/data.js"></script>
+<script>
+  // Ablation explorer: pick a tokenizer variant; the diagram lights up its components and the plot highlights its curve.
+  (function () {
+    var K = [4, 16, 32, 64, 128];
+    var ARMS = [
+      { id: "vft",   name: "VideoFlexTok", parts: [],           col: "#D9713A", acc: [33.4, 31.8, 31.2, 10.2, 11.2], fvd: [271, 298, 318, 465, 527],
+        say: "<b>Baseline.</b> Semantics reach the tokens only indirectly, through REPA on the decoder." },
+      { id: "heads", name: "Heads only",   parts: [3, 4],       col: "#1f2328", acc: [52.1, 47.9, 43.7, 19.1, 18.6], fvd: [219, 251, 270, 434, 490],
+        say: "<b>Only the supervision.</b> The tokens must predict DINO features, with no DINO at the encoder input. Already +5 to +20 points of class accuracy and lower gFVD at every budget, so the gain does not come from the DINO input alone." },
+      { id: "input", name: "Input only",   parts: [1, 2],       col: "#1f2328", acc: [54.1, 52.5, 51.3, 20.7, 18.0], fvd: [250, 242, 250, 388, 443],
+        say: "<b>Only the means.</b> DINO features enter the encoder, but no loss asks the tokens to keep them. It helps, mostly for fidelity at larger budgets." },
+      { id: "dense", name: "Dense only",   parts: [1, 3],       col: "#1f2328", acc: [51.5, 52.9, 52.6, 24.6, 22.3], fvd: [242, 222, 245, 345, 459],
+        say: "<b>No class-token pathway.</b> Without the class-token injection and the Class head, class accuracy is 4 to 8 points below SemanTok." },
+      { id: "sem",   name: "SemanTok",     parts: [1, 2, 3, 4], col: "#7950B3", acc: [56.4, 57.7, 58.0, 28.2, 27.6], fvd: [256, 228, 221, 315, 364],
+        say: "<b>All four together.</b> Highest class accuracy at every budget: the components are complementary." }
+    ];
+    var MET = { acc: { lo: 0, hi: 60, ticks: [0, 20, 40, 60], fmt: function (v) { return v.toFixed(1) + "%"; }, tick: function (v) { return v + "%"; } },
+                fvd: { lo: 200, hi: 550, ticks: [200, 300, 400, 500], fmt: function (v) { return String(v); }, tick: String } };
+    var root = document.getElementById("ablation"); if (!root) return;
+    var bar = document.getElementById("abl-arms"), svg = document.getElementById("abl-svg"), tip = document.getElementById("abl-tip"),
+        say = document.getElementById("abl-say"), plot = document.getElementById("abl-plot");
+    var cur = "sem", met = "acc", NS = "http://www.w3.org/2000/svg";
+    var L = 34, R = 334, T = 14, B = 212;
+    function X(i) { return L + 10 + i * (R - L - 20) / (K.length - 1); }
+    function Y(v) { var m = MET[met]; return B - (v - m.lo) / (m.hi - m.lo) * (B - T); }
+    function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var a in attrs) e.setAttribute(a, attrs[a]); (parent || svg).appendChild(e); return e; }
+    ARMS.forEach(function (a) {
+      var b = document.createElement("button"); b.dataset.arm = a.id;
+      b.style.setProperty("--k", a.id === "vft" || a.id === "sem" ? a.col : "#9aa0a8");
+      b.innerHTML = "<i></i>" + a.name;
+      b.addEventListener("click", function () { cur = a.id; draw(); });
+      bar.appendChild(b);
+    });
+    function style(a) {
+      var sel = a.id === cur, anchor = a.id === "vft" || a.id === "sem";
+      return { col: sel || anchor ? a.col : "#c3c6cb", w: sel ? 3.2 : anchor ? 2.2 : 1.4, label: sel || anchor };
+    }
+    function draw() {
+      var m = MET[met]; svg.innerHTML = "";
+      m.ticks.forEach(function (t) { el("line", { class: "grid", x1: L, x2: R, y1: Y(t), y2: Y(t) }); el("text", { x: L - 6, y: Y(t) + 4, "text-anchor": "end" }).textContent = m.tick(t); });
+      K.forEach(function (k, i) { el("text", { x: X(i), y: B + 16, "text-anchor": "middle" }).textContent = k; });
+      el("text", { x: (L + R) / 2, y: B + 33, "text-anchor": "middle" }).textContent = "tokens per frame (k)";
+      var xh = el("line", { class: "xh", y1: T, y2: B, x1: 0, x2: 0, visibility: "hidden" });
+      // unselected ablations first, then the two reference curves, then the selected one on top
+      var order = ARMS.slice().sort(function (a, b) { return rank(a) - rank(b); });
+      function rank(a) { return a.id === cur ? 2 : (a.id === "vft" || a.id === "sem") ? 1 : 0; }
+      var ends = [];
+      order.forEach(function (a) {
+        var st = style(a), g = el("g", { class: "ser" }), d = "";
+        a[met].forEach(function (v, i) { d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(v).toFixed(1); });
+        el("path", { d: d, stroke: st.col, "stroke-width": st.w }, g);
+        a[met].forEach(function (v, i) { el("circle", { cx: X(i), cy: Y(v), r: st.label ? 3.6 : 2.6, fill: st.col }, g); });
+        if (st.label) ends.push({ a: a, y: Y(a[met][K.length - 1]), col: st.col });
+      });
+      ends.sort(function (p, q) { return p.y - q.y; });
+      for (var i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 13) ends[i].y = ends[i - 1].y + 13;
+      ends.forEach(function (e) { el("text", { class: "end", x: X(K.length - 1) + 9, y: e.y + 4, style: "fill:" + (e.a.id === "vft" || e.a.id === "sem" ? e.col : "#1f2328") }).textContent = e.a.name; });
+      K.forEach(function (k, i) {
+        var w = (R - L - 20) / (K.length - 1);
+        var h = el("rect", { class: "hit", x: X(i) - w / 2, y: T, width: w, height: B - T });
+        function on() { xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible"); showTip(i); }
+        h.addEventListener("pointerenter", on); h.addEventListener("pointerdown", on);
+      });
+      svg.onpointerleave = function () { xh.setAttribute("visibility", "hidden"); tip.style.display = "none"; };
+      bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.arm === cur)); });
+      var A = ARMS.filter(function (a) { return a.id === cur; })[0];
+      root.querySelectorAll(".part").forEach(function (p) { p.classList.toggle("on", A.parts.indexOf(+p.dataset.p) >= 0); });
+      say.innerHTML = A.say;
+    }
+    function showTip(i) {
+      var m = MET[met], h = '<b class="t">k = ' + K[i] + " &middot; " + (met === "acc" ? "class accuracy" : "gFVD") + "</b>";
+      ARMS.forEach(function (a) { var st = style(a);
+        h += '<span class="' + (a.id === cur ? "cur" : "") + '"><i style="background:' + st.col + '"></i>' + a.name + "<em>" + m.fmt(a[met][i]) + "</em></span>"; });
+      tip.innerHTML = h; tip.style.display = "block";
+      var r = svg.getBoundingClientRect(), pr = plot.getBoundingClientRect(), px = r.left - pr.left + X(i) / 430 * r.width;
+      var left = px + 12; if (left + tip.offsetWidth > pr.width) left = px - 12 - tip.offsetWidth;
+      tip.style.left = Math.max(0, left) + "px"; tip.style.top = (r.top - pr.top + 8) + "px";
+    }
+    document.querySelectorAll("#abl-metric button").forEach(function (b) {
+      b.addEventListener("click", function () { met = b.dataset.m;
+        document.querySelectorAll("#abl-metric button").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); }); tip.style.display = "none"; draw(); });
+    });
+    draw();
+  })();
+</script>
 <script>
   // Findings: click a point to reveal its detail directly under it.
   document.querySelectorAll(".pt").forEach(function (btn) {
